@@ -185,7 +185,7 @@ public class MCPServletProvider implements ServletContextListener {
             boolean success = Bank.rollback(transactionId);
             if (success)
               return McpSchema.CallToolResult.builder()
-                .content(List.of(new McpSchema.TextContent("Rollback of " + transactionId + "has completed.")))
+                .content(List.of(new McpSchema.TextContent("Rollback of " + transactionId + " has completed.")))
                 .isError(false)
                 .build();
             else

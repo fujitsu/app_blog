@@ -49,7 +49,7 @@ public class SupervisorAgentFactory {
     var agent = AgenticServices.supervisorBuilder(SupervisorAgent.class)
       .subAgents(creditAgent, withdrawAgent, rollbackAgent)
       .chatModel(model)
-      // you need to tune following supervisor context depends on using model
+      // you need to tune the following supervisor context depending on the model used
       .supervisorContext("""
           Highest Priority Policies:
             After a 'rollback-agent' is called, do not call 'credit-agent'.
@@ -58,7 +58,7 @@ public class SupervisorAgentFactory {
           Other Policies: 
             Call 'credit-agent' for the request to credit,
             and call 'withdraw-agent' for the request to withdraw.
-		        If he user's request includes multiple actions (e.g., both withdraw and credit), 
+		        If the user's request includes multiple actions (e.g., both withdraw and credit), 
             define them as separate steps.
 		        Do not complete the process until all steps have been finished.
             If one of the actions failed, do not try the same action again,

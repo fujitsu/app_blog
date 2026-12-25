@@ -43,7 +43,7 @@ public interface BankAgent {
 
   public static interface RollbackAgent {
     @Agent(description="""
-             We will rollback the transaction sepcified by the transaction-id.
+             We will rollback the transaction specified by the transaction-id.
            """,
            name = "rollback-agent")
     @UserMessage("""
