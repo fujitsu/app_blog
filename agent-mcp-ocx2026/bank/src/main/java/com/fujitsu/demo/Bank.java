@@ -31,7 +31,7 @@ public class Bank {
     public void setBalance(int balance) { this.balance = balance;}
   } 
 
-  // mapping of trnsaction id(String) and transaction object(Bank.Transaction.class)
+  // mapping of transaction id(String) and transaction object(Bank.Transaction.class)
   static private HashMap<String, Transaction> transactionMap = new HashMap<>();
 
   public static String createTransaction(
